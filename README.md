@@ -5,7 +5,8 @@
 ![Pandas](https://img.shields.io/badge/Pandas-Data%20Analysis-150458.svg)
 ![Matplotlib](https://img.shields.io/badge/Matplotlib-Visualization-11557c.svg)
 ![SQLAlchemy](https://img.shields.io/badge/SQLAlchemy-ORM%20%26%20Engine-red.svg)
-![Status](https://img.shields.io/badge/Status-Em%20Desenvolvimento-success.svg)
+![Power BI](https://img.shields.io/badge/Power_BI-Dashboard%20%26%20DAX-F2C811?logo=powerbi&logoColor=black)
+![Status](https://img.shields.io/badge/Status-Conclu%C3%ADdo-brightgreen.svg)
 
 Projeto analítico de ponta a ponta voltado para extração de inteligência de negócios, comportamento do consumidor e eficiência operacional a partir do conjunto de dados público de e-commerce da **Olist** (aproximadamente 100 mil pedidos reais realizados no Brasil entre 2016 e 2018).
 
@@ -20,20 +21,33 @@ Projeto analítico de ponta a ponta voltado para extração de inteligência de 
 
 ---
 
+## 📊 Dashboard Executivo (Power BI)
+
+![Dashboard Executivo Olist - Power BI](docs/dashboard_olist.png)
+
+- **Modelagem & DAX**: Esquema Estrela (*Star Schema*) com tabela de medidas dedicada (`_Medidas`), utilizando `CALCULATE`, `DIVIDE`, `FILTER` e tratamento de fuso/horário com `INT()` para cálculo exato do SLA por data fechada.
+- **Higiene Analítica**: Visão principal consolidada na operação oficial (**Jan/2017 a Ago/2018**), desconsiderando a fase piloto de 2016 (~0,36% da receita) e os registros residuais de Set/Out 2018 (mês incompleto) para evitar distorção visual nas tendências.
+- **Arquivo Fonte**: O arquivo editável está disponível em [`OLIST_DASHBOARD.pbix`](OLIST_DASHBOARD.pbix).
+
+---
+
 ## 🏗️ Estrutura do Repositório
 
 ```text
 ecommerce-data-analytics/
-├── data/                  # Dados brutos (CSV originais - não versionados)
-├── notebooks/             # Laboratório de exploração e visualizações
+├── data/                        # Dados brutos (CSV originais - não versionados)
+├── docs/                        # Documentações e imagens do projeto
+│   ├── README.md
+│   └── dashboard_olist.png      # Print do dashboard executivo (Power BI)
+├── notebooks/                   # Laboratório de exploração e visualizações
 │   └── 01_exploracao.ipynb
-├── docs/                  # Documentações auxiliares
-├── sql/                   # Queries analíticas estruturadas em PostgreSQL
+├── sql/                         # Queries analíticas estruturadas em PostgreSQL
 │   └── insights.sql
-├── .env.example           # Template de variáveis de ambiente
-├── .gitignore             # Arquivos e diretórios ignorados pelo Git
-├── requirements.txt       # Dependências do projeto Python
-└── README.md              # Documentação principal do projeto
+├── OLIST_DASHBOARD.pbix         # Arquivo fonte do Power BI Desktop
+├── .env.example                 # Template de variáveis de ambiente
+├── .gitignore                   # Arquivos e diretórios ignorados pelo Git
+├── requirements.txt             # Dependências do projeto Python
+└── README.md                    # Documentação principal do projeto
 ```
 
 ---
@@ -93,6 +107,8 @@ ecommerce-data-analytics/
   - `SQLAlchemy` & `psycopg2-binary`: Conexão e execução de consultas diretas ao banco.
   - `matplotlib`: Visualizações de dados profissionais e customizadas.
   - `python-dotenv`: Gestão segura de credenciais via variáveis de ambiente.
+- **Business Intelligence & Visualização**:
+  - `Power BI Desktop`: Modelagem dimensional em Esquema Estrela (Star Schema), medidas analíticas com DAX (`CALCULATE`, `DIVIDE`, `VAR/RETURN`), e dashboard executivo interativo com filtros e KPIs.
 - **Ambiente de Desenvolvimento**: Jupyter Notebook & VS Code.
 
 ---
@@ -151,4 +167,4 @@ ecommerce-data-analytics/
 - [x] Diagnóstico geográfico de entregas por estado (UF)
 - [x] Análise de Cohort (Retenção ao longo do tempo)
 - [x] Análise de Marketplace e Concentração de Vendedores (Curva ABC / Pareto)
-- [ ] Desenvolvimento de Dashboard Interativo no Power BI
+- [x] Desenvolvimento de Dashboard Interativo no Power BI
